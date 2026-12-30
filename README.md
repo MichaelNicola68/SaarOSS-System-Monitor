@@ -17,7 +17,7 @@ Was passiert im PC, wenn ein Spiel ruckelt oder ein lokales KI-Modell den Grafik
 | Windows x64 | [ZIP](https://github.com/MichaelNicola68/SaarOSS-System-Monitor/releases/download/v1.6.0-rc.1/SaarOSS-System-Monitor-1.6.0-RC1-Windows-x64.zip) · [SHA-256](https://github.com/MichaelNicola68/SaarOSS-System-Monitor/releases/download/v1.6.0-rc.1/SaarOSS-System-Monitor-1.6.0-RC1-Windows-x64.zip.sha256) | Vollständig entpacken und `SaarOSS-System-Monitor.exe` starten. Alternativ legt der Installer im Ordner `Setup` Verknüpfungen auf dem Desktop und im Startmenü an. |
 | Linux Mint 22 x86_64 | [Quellen](https://github.com/MichaelNicola68/SaarOSS-System-Monitor/releases/download/v1.6.0-rc.1/SaarOSS-System-Monitor-1.6.0-RC1-Linux-Mint-x64-Quellpaket.zip) · [SHA-256](https://github.com/MichaelNicola68/SaarOSS-System-Monitor/releases/download/v1.6.0-rc.1/SaarOSS-System-Monitor-1.6.0-RC1-Linux-Mint-x64-Quellpaket.zip.sha256) | Entpacken, im Hauptordner ein Terminal öffnen und `bash Starten.sh` ausführen. Beim ersten Start werden Rust, ein Linker und GTK 3 benötigt. |
 
-> **Vorabversion.** EXE und MSI sind unsigniert. Bitte prüfe die ZIP vor dem Entpacken und behalte die vorherige Version. Die Mint-Ausgabe wird lokal gebaut. Der native Test unter Linux Mint steht noch aus.
+> **Vorabversion.** EXE und MSI sind unsigniert. Bitte prüfe die ZIP vor dem Entpacken und behalte die vorherige Version. Die Mint-Ausgabe wird lokal gebaut. Die RC1 lief im ersten Praxistest unter Linux Mint erfolgreich.
 
 Die automatisch von GitHub erzeugten Quellarchive enthalten den Entwicklungsstand. Für die portable Windows-App oder den Mint-Starter oben das passende Paket wählen.
 
