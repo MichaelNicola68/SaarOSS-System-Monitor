@@ -1,0 +1,201 @@
+SaarOSS System Monitor 1.6.0-RC1
+30. Dezember 2026  |  Programmiert von ChatGPT (OpenAI)
+Hersteller  SaarOSS.de - Michael Nicola  |  GPL-3.0-only
+
+CPU-KÜHLUNG UNTER STRG+2
+Die Ansicht zeigt erkannte Sensoren für Kühlmittel, Pumpe und Radiatorlüfter.
+Die Differenz in Kelvin setzt beide Temperaturwerte im selben Messzyklus voraus.
+Bei einer erkannten Corsair H100i Platinum (1B1C:0C18) fragt der Monitor
+den Status über hidraw ab, sofern bereits Zugriff besteht. Es werden keine
+Kurven, Lüfterdrehzahlen oder Zugriffsrechte geändert. Bei gesperrtem Zugriff
+bleibt die übrige Überwachung verfügbar. Starten Sie den Monitor ohne Root.
+Eindeutige hwmon-Kanäle stehen unabhängig von der direkten USB-Abfrage bereit.
+Die USB-Funktion wurde mit Testdaten geprüft. Die native Prüfung auf einem
+Linux-Mint-Rechner steht aus.
+
+DIREKT ZUM GEWÜNSCHTEN BEREICH
+Strg+1     Übersicht mit fließenden Kurven und Messwerten
+Strg+2     Sensoren, Extremwerte und Laufwerksaktivität
+Strg+3     Prozesse und Einzelbeobachtung
+Strg+4     Persönliche Warnschwellen
+Strg+5     Automatische Systemanalyse
+Strg+6     Gaming und Bildzeiten aus einer CSV-Datei
+Strg+7     Lokale KI und LM Studio
+Strg+8     Energie und Tagesstatistik
+Strg+,     Einstellungen sowie Hardware und Systeminformationen
+Strg+M     Mini-Monitor im Vordergrund ein- oder ausblenden
+Strg+L     Zwischen hell und dunkel umschalten
+Strg+K     Nächste Akzentfarbe
+Strg+G     Auto-Skalierung oder feste Obergrenze von 100 %
+Strg+Z     Zeitraum im Diagramm auswählen
+Strg+N     Netzwerkadapter auswählen
+Esc        Mini-Monitor verlassen oder zur Übersicht zurückkehren
+Mausrad, Pfeiltasten, Bild auf/ab, Pos1 und Ende scrollen die Seite.
+
+CPU-SENSOREN UNTER LINUX MINT
+Unter Strg+2 oben auf den CPU-Status klicken, um Temperatur und Paketleistung
+mit den jeweiligen Messquellen zu sehen. Bei fehlender Paketleistung über
+hwmon prüft der Monitor die für den Benutzer lesbaren powercap-Zähler des
+CPU-Pakets package-0. Die Differenz zweier Zählerstände in Mikrojoule ergibt
+geteilt durch die Messdauer und eine Million die mittlere Leistung in Watt.
+Nach Zählerrücksetzung oder längerer Pause bleibt das Intervall unberücksichtigt.
+Zugriffsrechte bleiben unverändert. Ohne geeigneten Sensor erscheint ein Strich.
+
+DASHBOARD ANPASSEN
+Ziehen Sie eine der vier oberen Kacheln auf eine andere, um beide zu tauschen.
+Ein Klick öffnet wie gewohnt die Sensoransicht. Die drei Punkte bieten zehn
+Messgrößen zur Auswahl. Bereits sichtbare Messgrößen tauschen ihre Plätze.
+Bei Temperatur und Leistung entspricht der volle Ring der eingestellten
+Warnschwelle, auch wenn der Alarm ausgeschaltet ist. Alle Änderungen am
+Dashboard lassen sich über „Einstellungen speichern“ dauerhaft übernehmen.
+
+ENERGIE UND TAGE
+Strg+8 öffnet die Übersicht. Stellen Sie den Preis in Cent pro kWh mit den
+Plus- und Minustasten ein. Drei Klicks auf +10 und zwei auf +1 ergeben
+beispielsweise 32 ct/kWh. Bei 0 bleibt der Kostenwert leer. Die Kalkulation
+nutzt den aktuell gewählten Preis auch für vergangene Tage.
+Die Momentanleistung gilt immer für jetzt. Alle übrigen Werte gelten für
+den ausgewählten Tag. Mit „Zurück“ und „Weiter“ wechseln Sie den Tag.
+Messdauer ist je Sensor die Zeit mit verwertbaren benachbarten Messpunkten.
+Die App mittelt jeweils zwei benachbarte Werte und gewichtet sie mit ihrem
+Zeitabstand. Längere Pausen und fehlende Werte werden übersprungen.
+Die Summe der Wattsekunden geteilt durch 3.600.000 ergibt kWh. Die Schätzung
+umfasst nur die jeweils erfassten Zeiträume von CPU-Paket und Grafikkarte.
+Fehlt z. B. die CPU-Leistung vollständig, ist die Summe als „Nur GPU“ markiert.
+Ein Messgerät an der Steckdose erfasst zusätzlich weitere Bauteile und Verluste.
+Die Balken für Last und Speicher zeigen den Durchschnitt auf einer Skala bis
+100 %. Bei Leistung und Temperatur beziehen sie sich auf die jeweilige Spitze.
+
+Die App hält die laufenden Tageswerte zunächst im Speicher. „Protokoll an“
+speichert ab diesem Zeitpunkt Tageswerte lokal, etwa einmal pro Minute sowie
+beim Ausschalten, beim Tageswechsel und beim regulären Beenden. Ein Absturz
+kann den letzten noch ungesicherten Abschnitt kosten. Zeiträume mit deaktiviertem
+Protokoll sind nach dem Neustart nicht mehr enthalten. Bereits gespeicherte Tage
+bleiben verfügbar. Jede Aufzeichnungsphase hat eine eigene .tag-Datei unter
+Tageswerte neben dem Profil. Keine Rohdaten, Prozessnamen oder Spielnamen.
+Gleichzeitige Aufzeichnungen mehrerer Instanzen können doppelt zählen.
+Zum Sichern, Archivieren oder Wiederherstellen den Monitor schließen und den
+Ordner Tageswerte kopieren. Keine Kopien desselben Tagesabschnitts darin ablegen.
+
+AUTOMATISCHE SPIELERKENNUNG
+Mit Strg+6 oben einschalten. Die lokale Erkennung prüft auch minimiert etwa
+alle zwei Sekunden Prozessnamen. Unterstützte Beispiele sind Battlefield 6
+(bf6.exe), Diablo IV (Diablo IV.exe), Battlefield 2042, Counter-Strike 2,
+Elden Ring, Cyberpunk 2077, GTA V, Dota 2, Apex Legends und Baldur’s Gate 3.
+Nach zwei Abfragen ohne erkannten Spielprozess endet die automatische Messung.
+Ein manueller Stopp gilt bis zum erkannten Spielwechsel oder Spielende.
+Ein manuell gestarteter Lauf bleibt unter Ihrer Kontrolle. Die Zuordnung nach
+Namen kann unvollständig sein. Ein laufender Prozess sagt nichts darüber aus,
+ob das Spiel gerade im Vordergrund ist. Bei mehreren Spielen zählt ein Treffer.
+Leistungswerte betreffen weiterhin das gesamte System.
+
+PDF UND HINWEISE
+Strg+5 und „PDF erstellen“ erzeugen einen A4-Bericht mit Systemdaten,
+Live-Werten, Tageswerten von heute und bis zu drei Analysehinweisen.
+Der Bericht enthält Hardwarebezeichnungen. Prüfen Sie ihn vor der Weitergabe.
+Der Dateiname enthält Datum und Uhrzeit. Vorhandene Dateien bleiben erhalten.
+Bei fehlendem Dokumentenordner wird der persönliche Ordner verwendet.
+Der Speicherort ist als Hinweis neben dem PDF-Knopf einsehbar.
+Unter Einstellungen oder Energie finden Sie die Schalter für Infobereich und
+Desktop-Hinweise. Das Symbol zeigt beim Darüberfahren Live-Werte. Anklicken
+holt den Monitor nach vorn. Schließen beendet ihn. Für Desktop-Hinweise auch
+unter Strg+4 die gewünschten Warnungen aktivieren. Nach drei Sekunden oberhalb
+oder auf der Grenze meldet der Monitor den Übergang in den Warnzustand.
+Pro Messwert gilt eine Sperre von 60 Sekunden. Dauerlast erzeugt keine Serie
+von Meldungen. Das Betriebssystem kann Desktop-Meldungen unterdrücken.
+
+DIE ERSTEN SEKUNDEN
+Einige Werte benötigen zwei Messpunkte. Die laufende Kurve liegt rund 0,72 s
+hinter den aktuellen Zahlen. Die Maus zeigt die nächstgelegenen Messwerte.
+Der Verlauf umfasst wahlweise 1, 5, 15, 30 oder 60 Minuten ab Programmstart.
+Die kleinen Netzwerk- und Temperaturkurven zeigen eine Minute.
+Ein Strich bedeutet, dass ein Messwert fehlt. Null ist ein Messwert.
+
+ANALYSE
+Unter „Analyse“ sind die Systemanalyse und die beiden Messmodi zusammengefasst.
+Die Auswertung erfolgt lokal. Sie sucht Hinweise auf mögliche Engpässe. Das
+Programm verändert weder Prozesse noch Hardwareeinstellungen.
+
+Für eine Meldung müssen die Messwerte über sechs Sekunden hinweg mindestens
+die jeweilige Auslastung erreichen. Hier zählen die Zeitpunkte der Messungen.
+Eine Unterbrechung der Messreihe setzt die Frist zurück. Die Prüfschwellwerte betragen 90 % für CPU,
+RAM und Video-Encoder sowie 95 % für GPU, Grafikspeicher und den jeweils am
+stärksten belasteten logischen Prozessor. Dieser Prozessor kann dabei wechseln.
+Bei CPU, GPU und Encoder vergleicht der Monitor zusätzlich den Mittelwert der
+letzten 6 s mit den 20 s davor. Ein Sprung um mindestens 35 Prozentpunkte auf
+mindestens 50 % löst einen Hinweis aus, wenn kein höherwertiger Dauerhinweis
+für diese Messreihe greift. Fehlende Daten unterbrechen den Vergleich.
+Diese Kriterien sind Arbeitshilfen. Eine absichtlich ausgelastete GPU kann
+genau das gewünschte Verhalten zeigen. Die individuellen Warnschwellen im
+Bereich „Warnungen“ lassen sich davon unabhängig einstellen.
+
+PROZESSE
+„Alle Prozesse“ zeigt alle lesbaren Einträge, jeweils zehn pro Seite. Ein Klick
+auf eine Spaltenüberschrift sortiert die Liste. Ein zweiter Klick dreht die
+Sortierung um. Δ RAM ist die Änderung seit der vorigen Messung. Die CPU-Anteile
+beziehen sich auf die gesamte logische Rechenleistung des Systems.
+Klicken Sie auf einen Prozess mit lesbarer Startzeit, um CPU- und RAM-Spitzen
+sowie die Änderung des Arbeitsspeichers zu verfolgen. Die Zuordnung prüft
+Prozess-ID und Startzeit. Der Vergleich umfasst bis zu drei Minuten Messpunkte.
+„Beobachtung lösen“ beendet die Auswahl. Die Prozessansicht arbeitet nur lesend.
+Die Abfrage läuft alle zwei Sekunden in der Prozessansicht, in der KI-Ansicht
+sowie bei laufender KI-Messung oder aktivierter Spielerkennung. Geschützte Einträge können fehlen.
+
+GAMING
+1. Strg+6 drücken und „Messung starten“ wählen.
+2. Spielen oder aufnehmen. Sie können das Fenster minimieren oder mit Strg+M
+   den Mini-Monitor einschalten. Das ist ein separates Fenster im Vordergrund.
+   Exklusives Vollbild kann ihn verdecken.
+3. „Messung stoppen“ friert Dauer, Mittelwerte und Spitzen ein. Die vier Karten
+   oben zeigen weiter Live-Werte. Bei „Neuer Vergleichslauf“ wandert der letzte
+   Mittelwert in „Ø davor“. Der ältere Vergleich entfällt.
+
+„PresentMon-CSV öffnen“ wertet eine vorhandene lokale UTF-8-Datei bis 64 MiB
+aus. Die Spalte MsBetweenPresents oder FrameTime muss Bildzeiten in ms enthalten.
+Komma oder Semikolon sind als Feldtrenner möglich. Enthält die Datei mehrere
+Quellen, wählt der Monitor die Kombination aus Anwendung, PID und Swapchain mit
+den meisten gültigen Bildzeiten. Name und PID werden angezeigt. Am besten eine
+Aufzeichnung nur des jeweiligen Spiels verwenden.
+Ø FPS = 1.000 geteilt durch die mittlere Bildzeit. Ab 100 gültigen Bildzeiten
+wird für den 1-%-Low der Durchschnitt der langsamsten 1 % der Bildzeiten
+aufgerundet auf ganze Einträge gebildet und in FPS umgerechnet. Die CSV-Auswertung
+ist getrennt von den beiden Hardwareläufen. Das Programm startet kein PresentMon,
+greift nicht ins Spiel ein und erzeugt keine eigenen Live-Spiel-FPS.
+
+LOKALE KI
+Mit Strg+7 öffnen. Für einen fairen Vergleich dieselbe Aufgabe mit zwei Modellen
+ausführen und jeweils eine eigene Messung im Monitor beginnen und beenden.
+Der Monitor zeigt freien VRAM, GPU-Auslastung und Leistung sowie Daten zu lokal
+sichtbaren LM-Studio-Prozessen. Die Zuordnung verwendet Prozessnamen. Andere
+Hilfsprogramme können fehlen, gemeinsam verwendeter Speicher kann mehrfach
+gezählt werden. GPU-Werte gelten für die gesamte Karte. Es werden weder Prompts
+noch Modelle gelesen. Es gibt keine API-Verbindung und keine Tokenmessung.
+
+EINSTELLUNGEN UND DATEN
+Die Schaltfläche mit den drei Reglern öffnet die Einstellungen. Erst ein Klick
+auf „Einstellungen speichern“ legt ein lokales Profil an oder aktualisiert es.
+Es enthält Hell- oder Dunkelmodus, Farbe, Skala, Zeitraum, Adapterkennung,
+Analyseansicht, Kacheln, Strompreis, Zusatzoptionen und alle zehn Warnschwellen.
+Beim nächsten Start wird es automatisch geladen. „Gespeicherte laden“ verwirft
+die ungespeicherten Ansichtseinstellungen. „Standardwerte“ übernimmt die
+Vorgaben zunächst für die aktuelle Sitzung. Zum dauerhaften Zurücksetzen danach
+„Einstellungen speichern“ wählen. Es werden keine Messreihen, Programme, Dateien,
+CSV-Pfade oder Modellnamen in diesem Profil gespeichert.
+Live-Verläufe und Sitzungen enden beim Schließen. Warnungen erscheinen
+bei drei Sekunden am oder über dem Grenzwert im Fenster. Fehlende Messwerte lösen
+keine Warnung aus. Im minimierten Zustand pausiert die Darstellung.
+
+SENSOREN UND NETZWERK
+Ein Klick auf eine Übersichtskarte öffnet die Sensoren. „Min./Max. zurücksetzen“
+setzt die Extremwerte zurück. Sitzungen und Diagramme bleiben erhalten.
+Der Monitor bevorzugt eine RTX 5070, sonst die erste lesbare NVIDIA-Karte.
+Ohne NVML fehlen die entsprechenden Daten. Die gemeldeten Lüfterwerte sind
+Sollwerte des Treibers. Die Wattzahl gilt für die einzelne Komponente.
+Laufwerksraten verwenden MB/s, die Speichergrößen GiB. Ein Adapterwechsel startet
+den Netzwerkverlauf neu. In „Alle Adapter“ können virtuelle Netze und VPNs Daten
+mehrfach erfassen. Für eine einzelne Verbindung den tatsächlichen Adapter auswählen.
+
+Die Analyseregeln und der CSV-Import enthalten die Korrekturen der 1.5.1.
+Testdaten/Bildzeiten.csv ist ein künstliches Beispiel für die Auswertung von
+zwei Bildquellen. Die größere Gruppe enthält drei Bilder mit jeweils 10 ms.
+Die erwartete Bildrate beträgt 100 FPS.

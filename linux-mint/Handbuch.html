@@ -1,0 +1,136 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SaarOSS System Monitor · Handbuch</title>
+<style>*{box-sizing:border-box}body{margin:auto;background:#f2f3fa;color:#181827;font:16px/1.6 "Segoe UI",sans-serif}header{background:#17152c;color:white;padding:2rem max(5%,(100% - 1100px)/2)}header b{color:#c3afff;letter-spacing:2px}h1{font-size:clamp(28px,5vw,46px);margin:.4em 0;line-height:1.15}main{max-width:1140px;margin:auto;padding:20px;display:grid;grid-template-columns:245px 1fr;gap:25px}nav{align-self:start;position:sticky;top:15px;max-height:92vh;overflow:auto}a{display:block;color:#443782;text-decoration:none;padding:6px 9px;border-radius:6px}a:hover,a:focus{background:#e2dafa}section{background:white;border:1px solid #deddee;border-radius:16px;padding:1.5rem 2rem;margin-bottom:16px;scroll-margin:15px;overflow-wrap:anywhere}h2{font-size:22px;margin:0}small{float:right;color:#6443c8;font-weight:bold}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:left}kbd{white-space:nowrap;color:#5733ae}table{width:100%;border-collapse:collapse}footer{text-align:center;padding:1rem} @media(max-width:790px){main{display:block;padding:12px}nav{position:static;max-height:none;margin-bottom:20px}section{padding:1rem}}@media print{body,header{background:white;color:black;font-size:10pt}header{padding:0}nav{display:none}main{display:block;padding:0}section{border:0;padding:0}h2{break-after:avoid}tr,p{break-inside:avoid}small{color:black}}</style><header><b>SaarOSS &nbsp; / &nbsp; HANDBUCH</b><h1>System Monitor</h1>1.6.0 RC1 &nbsp; · &nbsp; Linux Mint x64</header><main><nav aria-label="Inhalt"><a href="#k0">Erster Start</a><a href="#k1">CPU-Kühlung unter Strg+2</a><a href="#k2">Direkt zum gewünschten bereich</a><a href="#k3">CPU-Sensoren unter Linux Mint</a><a href="#k4">Dashboard anpassen</a><a href="#k5">Energie und tage</a><a href="#k6">Automatische spielerkennung</a><a href="#k7">PDF und hinweise</a><a href="#k8">Die ersten sekunden</a><a href="#k9">Analyse</a><a href="#k10">Prozesse</a><a href="#k11">Gaming</a><a href="#k12">Lokale KI</a><a href="#k13">Einstellungen und daten</a><a href="#k14">Sensoren und netzwerk</a></nav><article><section id="k0"><small>01</small><h2>Erster Start</h2><p>1. ZIP vollständig entpacken und den Hauptordner im Terminal öffnen.</p><p>2. Unter Linux Mint 22 müssen die GTK-3-Laufzeit, Rust ab 1.73, der Linker<br>   und die üblichen Entwicklungsdateien vorhanden sein. Auf einem System<br>   ohne Rust bzw. Compiler können Sie diese selbst nachinstallieren<br>     sudo apt install rustc build-essential<br>   Das Skript installiert keine Pakete und benötigt keine Root-Rechte.</p><p>3. Im Hauptordner als normaler Benutzer ausführen<br>     <code>bash Starten.sh</code><br>   Für eine Prüfung ohne sichtbares Fenster<br>     <code>bash Starten.sh --selbsttest</code></p><p>Der Starter prüft SHA256SUMS.txt vor dem Start. Beim ersten Mal baut er
+die Tests und die Anwendung lokal mit rustc, führt die Tests sowie den
+Live-Selbsttest aus und übernimmt die Ausgabe nur bei Erfolg.
+Die Bibliotheken für GTK 3, GDK, Cairo, GObject und GLib müssen vorhanden
+sein. Es werden keine Cargo-Abhängigkeiten heruntergeladen.
+Beim nächsten Start wird der geprüfte lokale Neubau wiederverwendet.</p><p>Für einen erneuten Neubau ohne Änderung des Quellpakets<br>  <code>bash Starten.sh</code> --neu-bauen
+Dabei wird die bisherige Ausgabe als separater Ordner mit Zeitstempel im
+lokalen Cache beibehalten. Bearbeitete Quellen in einer Arbeitskopie über
+Cargo bauen. Der Paketstarter akzeptiert nur den geprüften Auslieferungsstand.</p></section><section id="k1"><small>02</small><h2>CPU-Kühlung unter Strg+2</h2><p>Die Ansicht zeigt erkannte Sensoren für Kühlmittel, Pumpe und Radiatorlüfter.
+Die Differenz in Kelvin setzt beide Temperaturwerte im selben Messzyklus voraus.
+Bei einer erkannten Corsair H100i Platinum (1B1C:0C18) fragt der Monitor
+den Status über hidraw ab, sofern bereits Zugriff besteht. Es werden keine
+Kurven, Lüfterdrehzahlen oder Zugriffsrechte geändert. Bei gesperrtem Zugriff
+bleibt die übrige Überwachung verfügbar. Starten Sie den Monitor ohne Root.
+Eindeutige hwmon-Kanäle stehen unabhängig von der direkten USB-Abfrage bereit.
+Die USB-Funktion wurde mit Testdaten geprüft. Die native Prüfung auf einem
+Linux-Mint-Rechner steht aus.</p></section><section id="k2"><small>03</small><h2>Direkt zum gewünschten bereich</h2><table><tr><th><kbd>Strg+1</kbd></th><td>Übersicht mit fließenden Kurven und Messwerten</td></tr><tr><th><kbd>Strg+2</kbd></th><td>Sensoren, Extremwerte und Laufwerksaktivität</td></tr><tr><th><kbd>Strg+3</kbd></th><td>Prozesse und Einzelbeobachtung</td></tr><tr><th><kbd>Strg+4</kbd></th><td>Persönliche Warnschwellen</td></tr><tr><th><kbd>Strg+5</kbd></th><td>Automatische Systemanalyse</td></tr><tr><th><kbd>Strg+6</kbd></th><td>Gaming und Bildzeiten aus einer CSV-Datei</td></tr><tr><th><kbd>Strg+7</kbd></th><td>Lokale KI und LM Studio</td></tr><tr><th><kbd>Strg+8</kbd></th><td>Energie und Tagesstatistik</td></tr><tr><th><kbd>Strg+,</kbd></th><td>Einstellungen sowie Hardware und Systeminformationen</td></tr><tr><th><kbd>Strg+M</kbd></th><td>Mini-Monitor im Vordergrund ein- oder ausblenden</td></tr><tr><th><kbd>Strg+L</kbd></th><td>Zwischen hell und dunkel umschalten</td></tr><tr><th><kbd>Strg+K</kbd></th><td>Nächste Akzentfarbe</td></tr><tr><th><kbd>Strg+G</kbd></th><td>Auto-Skalierung oder feste Obergrenze von 100 %</td></tr><tr><th><kbd>Strg+Z</kbd></th><td>Zeitraum im Diagramm auswählen</td></tr><tr><th><kbd>Strg+N</kbd></th><td>Netzwerkadapter auswählen</td></tr><tr><th><kbd>Esc</kbd></th><td>Mini-Monitor verlassen oder zur Übersicht zurückkehren</td></tr><tr><td colspan="2">Mausrad, Pfeiltasten, Bild auf/ab, Pos1 und Ende scrollen die Seite.</td></tr></table></section><section id="k3"><small>04</small><h2>CPU-Sensoren unter Linux Mint</h2><p>Unter Strg+2 oben auf den CPU-Status klicken, um Temperatur und Paketleistung
+mit den jeweiligen Messquellen zu sehen. Bei fehlender Paketleistung über
+hwmon prüft der Monitor die für den Benutzer lesbaren powercap-Zähler des
+CPU-Pakets package-0. Die Differenz zweier Zählerstände in Mikrojoule ergibt
+geteilt durch die Messdauer und eine Million die mittlere Leistung in Watt.
+Nach Zählerrücksetzung oder längerer Pause bleibt das Intervall unberücksichtigt.
+Zugriffsrechte bleiben unverändert. Ohne geeigneten Sensor erscheint ein Strich.</p></section><section id="k4"><small>05</small><h2>Dashboard anpassen</h2><p>Ziehen Sie eine der vier oberen Kacheln auf eine andere, um beide zu tauschen.
+Ein Klick öffnet wie gewohnt die Sensoransicht. Die drei Punkte bieten zehn
+Messgrößen zur Auswahl. Bereits sichtbare Messgrößen tauschen ihre Plätze.
+Bei Temperatur und Leistung entspricht der volle Ring der eingestellten
+Warnschwelle, auch wenn der Alarm ausgeschaltet ist. Alle Änderungen am
+Dashboard lassen sich über „Einstellungen speichern“ dauerhaft übernehmen.</p></section><section id="k5"><small>06</small><h2>Energie und tage</h2><p>Strg+8 öffnet die Übersicht. Stellen Sie den Preis in Cent pro kWh mit den
+Plus- und Minustasten ein. Drei Klicks auf +10 und zwei auf +1 ergeben
+beispielsweise 32 ct/kWh. Bei 0 bleibt der Kostenwert leer. Die Kalkulation
+nutzt den aktuell gewählten Preis auch für vergangene Tage.
+Die Momentanleistung gilt immer für jetzt. Alle übrigen Werte gelten für
+den ausgewählten Tag. Mit „Zurück“ und „Weiter“ wechseln Sie den Tag.
+Messdauer ist je Sensor die Zeit mit verwertbaren benachbarten Messpunkten.
+Die App mittelt jeweils zwei benachbarte Werte und gewichtet sie mit ihrem
+Zeitabstand. Längere Pausen und fehlende Werte werden übersprungen.
+Die Summe der Wattsekunden geteilt durch 3.600.000 ergibt kWh. Die Schätzung
+umfasst nur die jeweils erfassten Zeiträume von CPU-Paket und Grafikkarte.
+Fehlt z. B. die CPU-Leistung vollständig, ist die Summe als „Nur GPU“ markiert.
+Ein Messgerät an der Steckdose erfasst zusätzlich weitere Bauteile und Verluste.
+Die Balken für Last und Speicher zeigen den Durchschnitt auf einer Skala bis
+100 %. Bei Leistung und Temperatur beziehen sie sich auf die jeweilige Spitze.</p><p>Die App hält die laufenden Tageswerte zunächst im Speicher. „Protokoll an“
+speichert ab diesem Zeitpunkt Tageswerte lokal, etwa einmal pro Minute sowie
+beim Ausschalten, beim Tageswechsel und beim regulären Beenden. Ein Absturz
+kann den letzten noch ungesicherten Abschnitt kosten. Zeiträume mit deaktiviertem
+Protokoll sind nach dem Neustart nicht mehr enthalten. Bereits gespeicherte Tage
+bleiben verfügbar. Jede Aufzeichnungsphase hat eine eigene .tag-Datei unter
+Tageswerte neben dem Profil. Keine Rohdaten, Prozessnamen oder Spielnamen.
+Gleichzeitige Aufzeichnungen mehrerer Instanzen können doppelt zählen.
+Zum Sichern, Archivieren oder Wiederherstellen den Monitor schließen und den
+Ordner Tageswerte kopieren. Keine Kopien desselben Tagesabschnitts darin ablegen.</p></section><section id="k6"><small>07</small><h2>Automatische spielerkennung</h2><p>Mit Strg+6 oben einschalten. Die lokale Erkennung prüft auch minimiert etwa
+alle zwei Sekunden Prozessnamen. Unterstützte Beispiele sind Battlefield 6
+(bf6.exe), Diablo IV (Diablo IV.exe), Battlefield 2042, Counter-Strike 2,
+Elden Ring, Cyberpunk 2077, GTA V, Dota 2, Apex Legends und Baldur’s Gate 3.
+Nach zwei Abfragen ohne erkannten Spielprozess endet die automatische Messung.
+Ein manueller Stopp gilt bis zum erkannten Spielwechsel oder Spielende.
+Ein manuell gestarteter Lauf bleibt unter Ihrer Kontrolle. Die Zuordnung nach
+Namen kann unvollständig sein. Ein laufender Prozess sagt nichts darüber aus,
+ob das Spiel gerade im Vordergrund ist. Bei mehreren Spielen zählt ein Treffer.
+Leistungswerte betreffen weiterhin das gesamte System.</p></section><section id="k7"><small>08</small><h2>PDF und hinweise</h2><p>Strg+5 und „PDF erstellen“ erzeugen einen A4-Bericht mit Systemdaten,
+Live-Werten, Tageswerten von heute und bis zu drei Analysehinweisen.
+Der Bericht enthält Hardwarebezeichnungen. Prüfen Sie ihn vor der Weitergabe.
+Der Dateiname enthält Datum und Uhrzeit. Vorhandene Dateien bleiben erhalten.
+Bei fehlendem Dokumentenordner wird der persönliche Ordner verwendet.
+Der Speicherort ist als Hinweis neben dem PDF-Knopf einsehbar.
+Unter Einstellungen oder Energie finden Sie die Schalter für Infobereich und
+Desktop-Hinweise. Das Symbol zeigt beim Darüberfahren Live-Werte. Anklicken
+holt den Monitor nach vorn. Schließen beendet ihn. Für Desktop-Hinweise auch
+unter Strg+4 die gewünschten Warnungen aktivieren. Nach drei Sekunden oberhalb
+oder auf der Grenze meldet der Monitor den Übergang in den Warnzustand.
+Pro Messwert gilt eine Sperre von 60 Sekunden. Dauerlast erzeugt keine Serie
+von Meldungen. Das Betriebssystem kann Desktop-Meldungen unterdrücken.</p></section><section id="k8"><small>09</small><h2>Die ersten sekunden</h2><p>Einige Werte benötigen zwei Messpunkte. Die laufende Kurve liegt rund 0,72 s
+hinter den aktuellen Zahlen. Die Maus zeigt die nächstgelegenen Messwerte.
+Der Verlauf umfasst wahlweise 1, 5, 15, 30 oder 60 Minuten ab Programmstart.
+Die kleinen Netzwerk- und Temperaturkurven zeigen eine Minute.
+Ein Strich bedeutet, dass ein Messwert fehlt. Null ist ein Messwert.</p></section><section id="k9"><small>10</small><h2>Analyse</h2><p>Unter „Analyse“ sind die Systemanalyse und die beiden Messmodi zusammengefasst.
+Die Auswertung erfolgt lokal. Sie sucht Hinweise auf mögliche Engpässe. Das
+Programm verändert weder Prozesse noch Hardwareeinstellungen.</p><p>Für eine Meldung müssen die Messwerte über sechs Sekunden hinweg mindestens
+die jeweilige Auslastung erreichen. Hier zählen die Zeitpunkte der Messungen.
+Eine Unterbrechung der Messreihe setzt die Frist zurück. Die Prüfschwellwerte betragen 90 % für CPU,
+RAM und Video-Encoder sowie 95 % für GPU, Grafikspeicher und den jeweils am
+stärksten belasteten logischen Prozessor. Dieser Prozessor kann dabei wechseln.
+Bei CPU, GPU und Encoder vergleicht der Monitor zusätzlich den Mittelwert der
+letzten 6 s mit den 20 s davor. Ein Sprung um mindestens 35 Prozentpunkte auf
+mindestens 50 % löst einen Hinweis aus, wenn kein höherwertiger Dauerhinweis
+für diese Messreihe greift. Fehlende Daten unterbrechen den Vergleich.
+Diese Kriterien sind Arbeitshilfen. Eine absichtlich ausgelastete GPU kann
+genau das gewünschte Verhalten zeigen. Die individuellen Warnschwellen im
+Bereich „Warnungen“ lassen sich davon unabhängig einstellen.</p></section><section id="k10"><small>11</small><h2>Prozesse</h2><p>„Alle Prozesse“ zeigt alle lesbaren Einträge, jeweils zehn pro Seite. Ein Klick
+auf eine Spaltenüberschrift sortiert die Liste. Ein zweiter Klick dreht die
+Sortierung um. Δ RAM ist die Änderung seit der vorigen Messung. Die CPU-Anteile
+beziehen sich auf die gesamte logische Rechenleistung des Systems.
+Klicken Sie auf einen Prozess mit lesbarer Startzeit, um CPU- und RAM-Spitzen
+sowie die Änderung des Arbeitsspeichers zu verfolgen. Die Zuordnung prüft
+Prozess-ID und Startzeit. Der Vergleich umfasst bis zu drei Minuten Messpunkte.
+„Beobachtung lösen“ beendet die Auswahl. Die Prozessansicht arbeitet nur lesend.
+Die Abfrage läuft alle zwei Sekunden in der Prozessansicht, in der KI-Ansicht
+sowie bei laufender KI-Messung oder aktivierter Spielerkennung. Geschützte Einträge können fehlen.</p></section><section id="k11"><small>12</small><h2>Gaming</h2><p>1. Strg+6 drücken und „Messung starten“ wählen.</p><p>2. Spielen oder aufnehmen. Sie können das Fenster minimieren oder mit Strg+M<br>   den Mini-Monitor einschalten. Das ist ein separates Fenster im Vordergrund.<br>   Exklusives Vollbild kann ihn verdecken.</p><p>3. „Messung stoppen“ friert Dauer, Mittelwerte und Spitzen ein. Die vier Karten<br>   oben zeigen weiter Live-Werte. Bei „Neuer Vergleichslauf“ wandert der letzte<br>   Mittelwert in „Ø davor“. Der ältere Vergleich entfällt.</p><p>„PresentMon-CSV öffnen“ wertet eine vorhandene lokale UTF-8-Datei bis 64 MiB
+aus. Die Spalte MsBetweenPresents oder FrameTime muss Bildzeiten in ms enthalten.
+Komma oder Semikolon sind als Feldtrenner möglich. Enthält die Datei mehrere
+Quellen, wählt der Monitor die Kombination aus Anwendung, PID und Swapchain mit
+den meisten gültigen Bildzeiten. Name und PID werden angezeigt. Am besten eine
+Aufzeichnung nur des jeweiligen Spiels verwenden.
+Ø FPS = 1.000 geteilt durch die mittlere Bildzeit. Ab 100 gültigen Bildzeiten
+wird für den 1-%-Low der Durchschnitt der langsamsten 1 % der Bildzeiten
+aufgerundet auf ganze Einträge gebildet und in FPS umgerechnet. Die CSV-Auswertung
+ist getrennt von den beiden Hardwareläufen. Das Programm startet kein PresentMon,
+greift nicht ins Spiel ein und erzeugt keine eigenen Live-Spiel-FPS.</p></section><section id="k12"><small>13</small><h2>Lokale KI</h2><p>Mit Strg+7 öffnen. Für einen fairen Vergleich dieselbe Aufgabe mit zwei Modellen
+ausführen und jeweils eine eigene Messung im Monitor beginnen und beenden.
+Der Monitor zeigt freien VRAM, GPU-Auslastung und Leistung sowie Daten zu lokal
+sichtbaren LM-Studio-Prozessen. Die Zuordnung verwendet Prozessnamen. Andere
+Hilfsprogramme können fehlen, gemeinsam verwendeter Speicher kann mehrfach
+gezählt werden. GPU-Werte gelten für die gesamte Karte. Es werden weder Prompts
+noch Modelle gelesen. Es gibt keine API-Verbindung und keine Tokenmessung.</p></section><section id="k13"><small>14</small><h2>Einstellungen und daten</h2><p>Die Schaltfläche mit den drei Reglern öffnet die Einstellungen. Erst ein Klick
+auf „Einstellungen speichern“ legt ein lokales Profil an oder aktualisiert es.
+Es enthält Hell- oder Dunkelmodus, Farbe, Skala, Zeitraum, Adapterkennung,
+Analyseansicht, Kacheln, Strompreis, Zusatzoptionen und alle zehn Warnschwellen.
+Beim nächsten Start wird es automatisch geladen. „Gespeicherte laden“ verwirft
+die ungespeicherten Ansichtseinstellungen. „Standardwerte“ übernimmt die
+Vorgaben zunächst für die aktuelle Sitzung. Zum dauerhaften Zurücksetzen danach
+„Einstellungen speichern“ wählen. Es werden keine Messreihen, Programme, Dateien,
+CSV-Pfade oder Modellnamen in diesem Profil gespeichert.
+Live-Verläufe und Sitzungen enden beim Schließen. Warnungen erscheinen
+bei drei Sekunden am oder über dem Grenzwert im Fenster. Fehlende Messwerte lösen
+keine Warnung aus. Im minimierten Zustand pausiert die Darstellung.</p></section><section id="k14"><small>15</small><h2>Sensoren und netzwerk</h2><p>Ein Klick auf eine Übersichtskarte öffnet die Sensoren. „Min./Max. zurücksetzen“
+setzt die Extremwerte zurück. Sitzungen und Diagramme bleiben erhalten.
+Der Monitor bevorzugt eine RTX 5070, sonst die erste lesbare NVIDIA-Karte.
+Ohne NVML fehlen die entsprechenden Daten. Die gemeldeten Lüfterwerte sind
+Sollwerte des Treibers. Die Wattzahl gilt für die einzelne Komponente.
+Laufwerksraten verwenden MB/s, die Speichergrößen GiB. Ein Adapterwechsel startet
+den Netzwerkverlauf neu. In „Alle Adapter“ können virtuelle Netze und VPNs Daten
+mehrfach erfassen. Für eine einzelne Verbindung den tatsächlichen Adapter auswählen.</p><p>Die Analyseregeln und der CSV-Import enthalten die Korrekturen der 1.5.1.
+Testdaten/Bildzeiten.csv ist ein künstliches Beispiel für die Auswertung von
+zwei Bildquellen. Die größere Gruppe enthält drei Bilder mit jeweils 10 ms.
+Die erwartete Bildrate beträgt 100 FPS.</p></section></article></main><footer>SaarOSS.de - Michael Nicola · Programmiert von ChatGPT (OpenAI) · GPL-3.0</footer></html>

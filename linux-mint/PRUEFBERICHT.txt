@@ -1,0 +1,33 @@
+SaarOSS System Monitor 1.6.0 RC1  |  Linux Mint x86_64  |  30.12.2026
+SaarOSS.de - Michael Nicola  |  Programmiert von ChatGPT (OpenAI)
+GPL-3.0-only
+
+Quellpaket mit lokalem Bau beim ersten Start. Noch keine native Freigabe.
+36 Tests liefen unter Windows mit Rust 1.101.0 und GTK 3, GDK, GLib,
+GObject und Cairo erfolgreich. GTK-Fenstertest mit Code 0. Die Sensorseite
+wurde mit simulierten Kühlwerten geprüft. 48 Stunden Messdaten wurden
+im Zeitraffer verarbeitet. Getestet wurden auch fehlerhafte Bildzeiten,
+zu große Profile, Zählerüberläufe und Zeitlücken.
+
+Die H100i Platinum wird über die USB-Kennung 1B1C:0C18 gesucht. Der Leser
+verwendet nur die feste Statusabfrage. Tests mit einer simulierten Antwort
+prüfen die Kanalzuordnung und das Paketformat. Der Betriebssystemzugriff
+über Linux-ioctl war unter Windows nicht verfügbar. Keine Prüfung auf
+einem echten Mint-System und kein USB-Livetest. Der Aufruf von WSL und
+das Ausführen von Bash waren in der Testumgebung gesperrt. Das Startskript
+entspricht dem bisherigen Starter mit aktualisiertem Versionspfad. Seine
+Zeilenenden und die Dateiprüfsummen wurden geprüft. Beim Start unter Mint
+testet das Skript die Anwendung vor der Übernahme in den Cache.
+
+VOR EINER FREIGABE
+Unter Linux Mint 22 x86_64 als normaler Benutzer im entpackten Hauptordner
+  bash Starten.sh --selbsttest
+  bash Starten.sh
+Unter Strg+2 Messwerte und Reaktion bei fehlender Berechtigung prüfen.
+Die vorherige Ausgabe und deren Profil für eine Rückkehr aufbewahren.
+
+Technische Referenzen
+https://docs.kernel.org/hid/hidraw.html
+https://docs.kernel.org/hwmon/sysfs-interface.html
+https://github.com/torvalds/linux/blob/master/include/uapi/linux/hidraw.h
+https://github.com/liquidctl/liquidctl/blob/main/liquidctl/driver/hydro_platinum.py

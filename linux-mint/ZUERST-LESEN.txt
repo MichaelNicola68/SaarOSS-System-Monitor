@@ -1,0 +1,104 @@
+SaarOSS System Monitor 1.6.0-RC1  |  Linux Mint x86_64  |  Quellpaket
+SaarOSS.de - Michael Nicola  |  Programmiert von ChatGPT (OpenAI)
+GPL-3.0-only  |  30.12.2026
+Die Oberfläche basiert auf der Windows-Version und dem ursprünglichen
+Gemma-Entwurf. Quellcode, Messlogik und GTK-Oberfläche sind in Rust geschrieben.
+
+STATUS
+Quellpaket für Linux Mint 22 mit lokalem Neubau beim ersten Start.
+Es enthält keine vorgefertigte Linux-Programmdatei. Ein nativer Test unter
+Linux Mint war in der Windows-Testumgebung nicht möglich. Die geprüften Teile
+und Einschränkungen stehen in PRUEFBERICHT.txt.
+
+ERSTER START
+1. ZIP vollständig entpacken und den Hauptordner im Terminal öffnen.
+2. Unter Linux Mint 22 müssen die GTK-3-Laufzeit, Rust ab 1.73, der Linker
+   und die üblichen Entwicklungsdateien vorhanden sein. Auf einem System
+   ohne Rust bzw. Compiler können Sie diese selbst nachinstallieren
+     sudo apt install rustc build-essential
+   Das Skript installiert keine Pakete und benötigt keine Root-Rechte.
+3. Im Hauptordner als normaler Benutzer ausführen
+     bash Starten.sh
+   Für eine Prüfung ohne sichtbares Fenster
+     bash Starten.sh --selbsttest
+
+Der Starter prüft SHA256SUMS.txt vor dem Start. Beim ersten Mal baut er
+die Tests und die Anwendung lokal mit rustc, führt die Tests sowie den
+Live-Selbsttest aus und übernimmt die Ausgabe nur bei Erfolg.
+Die Bibliotheken für GTK 3, GDK, Cairo, GObject und GLib müssen vorhanden
+sein. Es werden keine Cargo-Abhängigkeiten heruntergeladen.
+Beim nächsten Start wird der geprüfte lokale Neubau wiederverwendet.
+
+Für einen erneuten Neubau ohne Änderung des Quellpakets
+  bash Starten.sh --neu-bauen
+Dabei wird die bisherige Ausgabe als separater Ordner mit Zeitstempel im
+lokalen Cache beibehalten. Bearbeitete Quellen in einer Arbeitskopie über
+Cargo bauen. Der Paketstarter akzeptiert nur den geprüften Auslieferungsstand.
+
+BEDIENUNG
+Strg+5 Systemanalyse, Strg+6 Gaming, Strg+7 lokale KI, Strg+, Einstellungen.
+Weitere Funktionen finden Sie in BEDIENUNG-160-RC1.txt.
+
+Hardware und Prozesse stammen aus /proc, /sys und der Ausgabe von /usr/bin/df.
+Für CPU-Pakettemperatur und Lüfter müssen lesbare, passend bezeichnete
+hwmon-Sensoren vorhanden sein. Grafikkartendaten benötigen NVIDIA-NVML.
+Der Monitor benötigt keinen Windows-Hardwaremonitor und keinen WMI-Dienst.
+Bei virtuellen Laufwerken, verschlüsselten Volumes und fehlenden Zugriffsrechten
+können Messwerte fehlen. Prozessnamen unter Linux können gekürzt sein.
+Desktop-Hinweise erfordern /usr/bin/notify-send (Paket libnotify-bin).
+Das Symbol im Infobereich setzt Unterstützung durch das Desktop-Panel voraus.
+Fehlt ein Dokumentenordner, landen PDF-Berichte im persönlichen Ordner.
+Der Mini-Monitor bleibt im Vordergrund, soweit die Desktopumgebung es zulässt.
+
+CPU-KÜHLUNG UNTER STRG+2
+Die Ansicht zeigt erkannte Sensoren für Kühlmittel, Pumpe und Radiatorlüfter.
+Die Differenz in Kelvin setzt beide Temperaturwerte im selben Messzyklus voraus.
+Bei einer erkannten Corsair H100i Platinum (1B1C:0C18) fragt der Monitor
+den Status über hidraw ab, sofern bereits Zugriff besteht. Es werden keine
+Kurven, Lüfterdrehzahlen oder Zugriffsrechte geändert. Bei gesperrtem Zugriff
+bleibt die übrige Überwachung verfügbar. Starten Sie den Monitor ohne Root.
+Eindeutige hwmon-Kanäle stehen unabhängig von der direkten USB-Abfrage bereit.
+Die USB-Funktion wurde mit Testdaten geprüft. Die native Prüfung auf einem
+Linux-Mint-Rechner steht aus.
+
+CPU-SENSOREN UNTER LINUX MINT
+Unter Strg+2 oben auf den CPU-Status klicken, um Temperatur und Paketleistung
+mit den jeweiligen Messquellen zu sehen. Bei fehlender Paketleistung über
+hwmon prüft der Monitor die für den Benutzer lesbaren powercap-Zähler des
+CPU-Pakets package-0. Die Differenz zweier Zählerstände in Mikrojoule ergibt
+geteilt durch die Messdauer und eine Million die mittlere Leistung in Watt.
+Nach Zählerrücksetzung oder längerer Pause bleibt das Intervall unberücksichtigt.
+Zugriffsrechte bleiben unverändert. Ohne geeigneten Sensor erscheint ein Strich.
+
+FUNKTIONEN DER REIHE 1.5
+Die vier Dashboard-Kacheln lassen sich aufeinander ziehen. Über die drei Punkte
+oben rechts wählen Sie den Messwert. Strg+8 öffnet die Tagesstatistik mit
+einstellbarem Strompreis. Strg+5 bietet den PDF-Export in den Dokumentenordner.
+Unter Strg+, finden Sie unten die neuen Schalter. Für den nächsten Start bitte
+„Einstellungen speichern“ wählen. Tagesprotokoll, automatische Spielerkennung,
+Infobereich und Desktop-Hinweise sind ab Werk ausgeschaltet.
+
+DATEN UND RÜCKKEHR
+Fehlt das RC1-Profil, liest die App zunächst das Profil aus 1.5 und danach
+gegebenenfalls aus 1.4. Beim Speichern wird ein eigenes RC1-Profil angelegt. Aktivieren Sie das Tagesprotokoll nur in
+einer Instanz. Es speichert Summen, Messdauer und Spitzenwerte im Unterordner
+Tageswerte neben dem Profil. Die 1.5.0 und 1.6.0-RC1 nutzen dasselbe Tagesarchiv. Sichern Sie das Archiv bei Bedarf zusammen mit dem Profil.
+Einstellungsprofil nur auf ausdrücklichen Klick
+  ~/.config/SaarOSS/SystemMonitor/Einstellungen-1.6.0-RC1.txt
+Lokale Programmdateien im benutzereigenen Cache
+  ~/.cache/SaarOSS/SystemMonitor/
+XDG_CONFIG_HOME und XDG_CACHE_HOME werden berücksichtigt.
+Schließen Sie die App und verwenden Sie zur Rückkehr wieder Ihr vorheriges
+Paket aus dessen eigenem Ordner. Es werden weder Dienste noch Autostart
+eingerichtet. Keine Windows-Dateien werden verändert.
+
+ARCHIVPRÜFUNG
+Im Download-Verzeichnis
+  sha256sum -c SaarOSS-System-Monitor-1.6.0-RC1-Linux-Mint-x64-Quellpaket.zip.sha256
+Im entpackten Hauptordner
+  sha256sum -c SHA256SUMS.txt
+
+Die Analyseregeln und der CSV-Import enthalten die Korrekturen der 1.5.1.
+Testdaten/Bildzeiten.csv ist ein künstliches Beispiel für die Auswertung von
+zwei Bildquellen. Die größere Gruppe enthält drei Bilder mit jeweils 10 ms.
+Die erwartete Bildrate beträgt 100 FPS.
