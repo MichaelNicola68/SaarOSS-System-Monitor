@@ -1,0 +1,17 @@
+[package]
+name = "saaross-system-monitor"
+version = "1.6.0-rc.1"
+license = "GPL-3.0-only"
+edition = "2021"
+publish = false
+autobins = false
+
+[[bin]]
+name = "SaarOSS-System-Monitor"
+path = "main.rs"
+
+[profile.release]
+opt-level = 3
+strip = true
+codegen-units = 1
+panic = "abort"
