@@ -1,0 +1,165 @@
+﻿SaarOSS System Monitor 1.6.0-RC1  |  Windows x64  |  Portabel und MSI
+SaarOSS.de - Michael Nicola  |  Programmiert von ChatGPT (OpenAI)
+GPL-3.0-only  |  30.12.2026
+Die Gestaltung geht auf die 1.2.0 und den ursprünglich bereitgestellten
+Gemma-Entwurf zurück. Messkern und Oberfläche sind in Rust geschrieben.
+
+TESTAUSGABE 1.6.0 RC1
+Verwenden Sie nur eine der beiden Varianten. Zum Test der vorhandenen
+Ryzen-Konfiguration empfiehlt sich die portable Ausgabe. Der Installer
+und die portable EXE verwenden dasselbe RC1-Profil. Der Ryzen-Sensordienst
+bleibt auf 1.5.5. Die RC1 installiert weder PawnIO noch den Dienst automatisch.
+
+PORTABEL STARTEN
+1. Das ZIP mit „Alle extrahieren“ in einen eigenen Ordner entpacken.
+2. Den Ordner der Version 1.5.6 unverändert behalten.
+3. SaarOSS-System-Monitor.exe öffnen. Es werden keine Administratorrechte
+   benötigt. Die EXE ist nicht digital signiert. Eine Python- oder
+   Rust-Installation ist zum Starten der EXE nicht erforderlich.
+
+INSTALLATION ALS ALTERNATIVE
+Nach dem Entpacken Setup\SaarOSS-System-Monitor-1.6.0-RC1-x64.msi öffnen.
+Die Einrichtung gilt für den aktuellen Benutzer. Das Startmenü und der
+Desktop erhalten eine Verknüpfung. Die Dateien liegen unter
+%LOCALAPPDATA%\Programs\SaarOSS\System Monitor 1.6.0 RC1
+Der Installer enthält keinen Autostart. MSI und EXE sind unsigniert.
+Prüfen Sie vor der Nutzung die externe SHA-256-Datei des ZIP.
+Über Windows > Einstellungen > Apps > Installierte Apps lässt sich die RC1
+wieder entfernen. Eigene Profile, das Tagesarchiv, importierte Sensormodule
+und separat installierte Dienste werden dabei nicht gelöscht.
+Bei der MSI-Variante das Ryzen-Modul aus 1.5.6 per „Lokale Datei“ auswählen.
+
+Strg+5 startet die Systemansicht unter Analyse, Strg+6 öffnet Gaming,
+Strg+7 die lokale KI. Mit Strg+, öffnen Sie die Einstellungen. Die ausführliche
+Anleitung BEDIENUNG-160-RC1.txt beschreibt Alarmgrenzen, Vergleich und CSV-Import.
+
+SENSOREN
+Die CPU-Frequenz unter „CPU-Takt · Windows“ ist der von Windows gemeldete
+Mittelwert und kann auf dem Basistakt bleiben. Für CPU-Pakettemperatur,
+CPU-Leistung, Lüfter und Kerntakt nutzt die App optional eindeutig zuordenbare
+WMI-Sensoren eines bereits laufenden LibreHardwareMonitor oder OpenHardwareMonitor.
+Fehlt die Pakettemperatur, fragt der Monitor ausdrücklich als CPU bezeichnete
+ACPI-Zonen ab. Die Firmware kann solche Werte sperren oder gar nicht liefern.
+Eine CPU-Zone kann von der Kerntemperatur abweichen. Unbekannte Zonen bleiben
+unberücksichtigt. Beim Start erfolgt keine Installation.
+Der Zugriff auf Prozessinformationen erfolgt mit eingeschränkten Leserechten.
+
+CPU-KÜHLUNG UNTER STRG+2
+Wenn die Corsair Hydro H100i Platinum über USB verbunden ist, erkennt der
+Monitor ihr Gerät mit der Kennung 1B1C:0C18. Er sendet ausschließlich eine
+Statusabfrage. Er verändert weder Drehzahlen noch Lüfterkurven, Beleuchtung
+oder Firmware. Die Abfrage läuft im Hintergrund ohne zusätzlichen Treiber
+und unabhängig vom optionalen Ryzen-Dienst.
+
+Die Karte zeigt verfügbare Werte mit Minimum und Maximum seit Programmstart
+oder dem letzten Zurücksetzen. Die Temperaturdifferenz in Kelvin ergibt sich
+aus CPU-Temperatur minus Kühlmitteltemperatur im selben Messzyklus. Fehlt
+eine Temperatur, entfällt die Differenz. Ein gemeldeter Lüfterstillstand
+erscheint mit 0 U/min. Fehlende Messwerte werden ausgeblendet.
+
+Bei „USB-Zugriff verweigert oder Gerät belegt“ konnte der Monitor die
+Statusabfrage nicht starten. Ein anderes Programm kann den Zugriff belegen.
+Der Monitor versucht die Abfrage erneut. Keine Schutzfunktionen abschalten.
+Für USB ist keine Installation oder Neuinstallation von PawnIO nötig.
+Einzelne eindeutig benannte Sensoren können auch über bestehende WMI-Quellen
+erscheinen. Der CPU-Anschluss des Mainboards kann verschiedene Geräte melden
+und wird daher separat ausgewiesen. Bei mehreren baugleichen USB-Geräten
+erfolgt keine automatische Auswahl.
+
+RYZEN-SENSOREN UNTER WINDOWS
+Beim Wechsel von 1.5.6 bleiben ein bereits installierter Sensordienst und
+PawnIO erhalten. Sie benötigen nur das geprüfte Sensormodul im neuen Ordner.
+Ist die Messung im übernommenen Profil schon eingeschaltet, schalten Sie sie
+für die Übernahme kurz aus und anschließend wieder ein.
+
+Mit Strg+9 oder über Sensoren > CPU-Messquellen > Einrichtungsassistent
+öffnen Sie die lokale Prüfung. Diese optionale Funktion ist für AMD Vermeer
+wie den Ryzen 9 5900X ausgelegt. Ohne Treiber bleibt der Monitor verwendbar.
+
+1. Den neuen Hauptordner neben den Ordner der 1.5.6 entpacken. Wenn
+   „Vorhandenes Modul prüfen“ erscheint, diese Schaltfläche wählen. Alternativ
+   über „Lokale Datei“ die bisherige Sensoren\AMDFamily17.bin auswählen.
+   Ohne vorhandenes Modul kann „Von GitHub laden“ genutzt werden.
+   Erst nach erfolgreicher Prüfung und Bestätigung wird das Modul gespeichert.
+2. Ist PawnIO bereits vorhanden, den Treiber installiert lassen. Bei
+   unklarer Prüfung „Diagnose“ wählen. Es erfolgt kein erneuter Setup-Start.
+   Nur bei fehlender Installation das Setup prüfen.
+   „Installer öffnen“ startet
+   nach gesonderter Zustimmung den sichtbaren Installer. Nur die offizielle
+   signierte Ausgabe wählen. „Unrestricted“ ausgeschaltet lassen.
+3. Nur wenn der Ryzen-Dienst fehlt und Windows den CPU-Direktzugriff
+   verweigert, im selben Fenster unter
+   „Optionaler Windows-Sensordienst“ auf „Dienst installieren …“ klicken.
+   Die Angaben prüfen. Erst nach Bestätigung öffnet sich der Windows-Installer.
+   Der Dienst wird für alle Benutzer als Lokales System eingerichtet und
+   mit Windows gestartet. Das MSI und die SaarOSS-Programme sind unsigniert.
+   Nur das überprüfte Originalpaket verwenden. Keine Schutzfunktion abschalten.
+4. „Messung einschalten“ wählen, sofern sie ausgeschaltet ist. Nach einigen
+   Sekunden unter Strg+2 beide Messquellen prüfen. Die Anzeige „Dienst läuft“
+   allein bestätigt noch keine Messwerte. Über „Dienst entfernen …“ lässt
+   sich die Installation wieder rückgängig machen. Details, Fehlermeldungen
+   und Rückkehr stehen in Sensoren\ANLEITUNG.txt.
+
+Jeder GitHub-Abruf erfolgt erst per Klick. Die App sendet keine Messwerte
+oder Prozesslisten an GitHub. Eine vorhandene Wahl der Messquelle aus dem
+Profil wird beibehalten. Ohne Profil ist der optionale Zugriff ausgeschaltet.
+
+FUNKTIONEN DER REIHE 1.5
+Die vier Dashboard-Kacheln lassen sich aufeinander ziehen. Über die drei Punkte
+oben rechts wählen Sie den Messwert. Strg+8 öffnet die Tagesstatistik mit
+einstellbarem Strompreis. Strg+5 bietet den PDF-Export in den Dokumentenordner.
+Unter Strg+, finden Sie unten die neuen Schalter. Für den nächsten Start bitte
+„Einstellungen speichern“ wählen. Tagesprotokoll, automatische Spielerkennung,
+Infobereich und Desktop-Hinweise sind ab Werk ausgeschaltet.
+
+DATEN UND RÜCKKEHR
+Ohne eigenes Profil liest die 1.6.0-RC1 zuerst das Profil der 1.5.6, danach
+gegebenenfalls die Profile der Reihe 1.5 oder 1.4.
+Das alte Profil bleibt unverändert. Aktivieren Sie das Tagesprotokoll nur in
+einer Instanz. Es speichert Summen, Messdauer und Spitzenwerte im Unterordner
+Tageswerte neben dem Profil. Die 1.5.6 und 1.6.0-RC1 nutzen dasselbe Tagesarchiv.
+Sichern Sie den Ordner bei Bedarf zusammen mit dem Profil.
+Nur nach Klick auf „Einstellungen speichern“ entsteht das optionale Profil
+%LOCALAPPDATA%\SaarOSS\SystemMonitor\Einstellungen-1.6.0-RC1.txt
+Ein installierter Sensordienst bleibt für die Rückkehr zur Vorversion aktiv. Der getrennt installierte
+PawnIO-Treiber bleibt unverändert. Für die Rückkehr
+schließen Sie die 1.6.0-RC1 und starten Sie die EXE aus dem separaten Ordner der
+1.5.6. Die 1.5.6 verwendet weiterhin das alte Profil. Zur Datensicherung
+können Sie das Profil bei geschlossenem Programm separat kopieren.
+
+PRÜFUNG IN POWERSHELL
+Im Download-Verzeichnis mit der beigefügten SHA256-Datei vergleichen
+  (Get-FileHash -LiteralPath '.\SaarOSS-System-Monitor-1.6.0-RC1-Windows-x64.zip' -Algorithm SHA256).Hash
+
+Im entpackten Hauptordner
+  (Start-Process -FilePath '.\SaarOSS-System-Monitor.exe' -ArgumentList '--selbsttest' -Wait -PassThru).ExitCode
+Rückgabewert 0 bedeutet Erfolg. Der Test benötigt keine NVIDIA-Grafikkarte.
+Für fünf Minuten Testbetrieb im Hintergrund ohne eigenes Profil
+  (Start-Process -FilePath '.\SaarOSS-System-Monitor.exe' -ArgumentList '--selbsttest','--dauerlauf' -Wait -PassThru).ExitCode
+SHA256SUMS.txt enthält die Werte der Dateien im unveränderten Auslieferungsordner.
+
+NEUBAU
+Für den vollständigen Neubau werden Rust mit Linker und WiX Toolset benötigt.
+Getestet mit rustc 1.101.0 für x86_64-pc-windows-gnu und WiX 7.0.1.
+Wenn rustc.exe und wix.exe im PATH sind,
+starten Sie Neu-bauen.cmd im Ordner Quellcode. Alternativ in einer Arbeitskopie
+im Quellcode-Ordner in PowerShell
+  rustc --edition=2021 bauen.rs -o Neubau.exe
+  .\Neubau.exe
+Der Neubau läuft in einem neuen Verzeichnis. Er enthält Tests, Ressourcen,
+Versionsinfo und Selbsttest. Die ausgelieferte EXE bleibt unberührt.
+Cargo.toml ist für die Entwicklungsumgebung enthalten. Der reine Cargo-Build
+enthält weder Windows-Ressourcen noch das MSI für die Dienstinstallation. Dafür ist der obige Neubau vorgesehen.
+
+Die Analyseregeln und der CSV-Import enthalten die Korrekturen der 1.5.1.
+Testdaten/Bildzeiten.csv ist ein künstliches Beispiel für die Auswertung von
+zwei Bildquellen. Die größere Gruppe enthält drei Bilder mit jeweils 10 ms.
+Die erwartete Bildrate beträgt 100 FPS.
+
+OPTIONALES MSI NEU BAUEN
+Nur in einer separaten Arbeitskopie. Nach „Neu-bauen.cmd“ die neue EXE
+in den Hauptordner der Arbeitskopie übernehmen. Im Quellcode-Ordner starten
+  wix.exe build monitor.wxs -arch x64 -pdbtype none -o Testausgabe.msi
+Dieses Setup enthält den neu gebauten Monitor und die Handbücher. Das
+Dienstpaket bleibt ein separater, zustimmungspflichtiger Schritt in der App.
+Weder das ursprüngliche ZIP noch die enthaltenen Prüfsummen ändern.

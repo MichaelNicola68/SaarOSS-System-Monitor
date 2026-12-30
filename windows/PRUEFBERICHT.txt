@@ -1,0 +1,65 @@
+﻿SaarOSS System Monitor 1.6.0 RC1  |  Windows x64  |  30.12.2026
+SaarOSS.de - Michael Nicola  |  Programmiert von ChatGPT (OpenAI)
+GPL-3.0-only
+
+TESTUMFANG
+Rust 1.101.0, x86_64-pc-windows-gnu. Optimierter Neubau mit Warnungen
+als Fehler, Versionsangabe 1.6.0-RC1 und Dateiversion 1.6.0.1.
+70 Monitortests und 3 Diensttests erfolgreich. Die getrennte optionale
+USB-Geräteprüfung zählt nicht zu diesen 73 Tests. In der Testumgebung
+ist der Zugriff auf die Kühlung gesperrt. Live-Messwerte des unveränderten
+USB-Lesers wurden zuvor in der separat gestarteten Version 1.5.6 beobachtet.
+Die neue Version wurde ohne Eingriff in die laufende Anwendung geprüft.
+
+ECHTER DAUERLAUF
+Verdeckter Start der ausgelieferten EXE mit --selbsttest --dauerlauf.
+300,04 Sekunden, 149 Proben im Abstand von etwa zwei Sekunden. Zehn
+Durchläufe durch alle acht Hauptseiten. Rückgabewert 0. Die Prüfung
+benutzt kein persönliches Profil und aktiviert den Ryzen-Dienst nicht.
+Pro Minute private Speichernutzung als Median und Spitzenwert in MiB
+1     33,45     33,74
+2     33,90     34,13
+3     34,17     34,66
+4     34,73     35,03
+5     35,01     35,27
+Größter beobachteter Arbeitssatz 56,18 MiB. In den letzten drei Minuten
+329 bis 337 Handles und 10 bis 12 Threads. Einzelwerte in Speicher.csv.
+Der Median stieg um 1,56 MiB. Die Kurvenhistorie füllt sich über eine
+Stunde. Fünf Minuten erlauben keine Aussage über die Langzeitstabilität
+des gesamten Prozesses. Vor der finalen Freigabe über eine Stunde prüfen.
+Im kurzen separaten Fenstertest lagen die Bildabstände im Median bei
+16,69 ms und im 95. Perzentil bei 17,06 ms. Kein Spielebenchmark.
+
+SIMULATION UND FEHLERFÄLLE
+48 Stunden simulierte Daten mit 345.600 System- und 86.400 Sensorproben.
+Die Kurve enthielt am Schluss die erwarteten 7.207 Halbesekundenwerte.
+Messlücken, Sensorausfall und Rückkehr wurden geprüft. Dieser Test prüft
+die Messlogik und ersetzt keinen mehrtägigen Lauf mit echter Hardware.
+Der Tagesdatei-Leser begrenzt die eingelesenen Daten auch bei veränderter
+Dateigröße. Der Import überspringt ungültige und nicht endlich darstellbare
+Bildraten. Überlange Profile werden abgewiesen und nicht überschrieben.
+
+SICHERHEIT UND WIEDERHERSTELLUNG
+Lokale Funktionsprüfungen für abgelehnte Setup-Aktionen, freigegebene
+HTTPS-Ziele, Modul- und Archivprüfung, Erhalt vorhandener Dateien,
+Protokollgrenzen und beschränkte Dienstprivilegien. Keine externe Prüfung.
+Der Dienst ist bytegenau das bisherige MSI 1.5.5. Kein Treiberwechsel.
+WiX 7.0.1 erstellte das optionale Benutzer-MSI. Aus dem MSI erneut
+extrahierte zehn Dateien und Icon bytegenau verglichen. Startmenü,
+Desktop und HKCU im ausgelesenen Paket bestätigt. Keine Dienstinstallation
+im Monitor-MSI. Keine Installation oder Deinstallation am Produktiv-PC.
+Der ungesignierte Installer muss vor Freigabe noch in einem separaten
+Benutzerkonto einschließlich Deinstallation praktisch getestet werden.
+EXE und MSI sind unsigniert. Die Selbsttests von RC1 und der unveränderten
+1.5.6 endeten mit Code 0. Eigenes RC1-Profil. Beide Versionen teilen
+das Tagesarchiv. Rückkehr und Erststart stehen in ZUERST-LESEN.txt.
+
+SHA-256
+Monitor
+def2089cf200c3700fb102024678cf86259830660a8ba68f46d3554eba2138c7
+Benutzer-MSI
+250479200d64a1042e5fa30f8f344eedf50ce28e3ae6848dab572f168bfbfb82
+Eingebetteter Ryzen-Sensordienst 1.5.5
+765c0acb21bd7e98114de8cc0c033bd0b03fdc400866c26c952dd7047d208de9
+Ausgangspaket 1.5.6
+a85d963d30f3eb05097719178bd22f84ad06e7b627084e12921c8a546c0a129e
