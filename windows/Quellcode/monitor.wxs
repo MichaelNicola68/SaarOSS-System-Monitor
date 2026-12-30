@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+ <Package Name="SaarOSS System Monitor 1.6.0 RC1" Manufacturer="SaarOSS.de - Michael Nicola" Version="1.6.0" Language="1031"
+  ProductCode="E2D27B06-4605-4A50-9CAA-A2570E3CA931" UpgradeCode="9245928C-1EB0-4762-9A91-1B4F84D53BE8" Scope="perUser" InstallerVersion="500" Compressed="yes">
+  <MajorUpgrade DowngradeErrorMessage="Eine neuere Testversion ist bereits installiert."/>
+  <MediaTemplate EmbedCab="yes"/>
+  <Icon Id="Monitor.ico" SourceFile="monitor.ico"/>
+  <Property Id="ARPPRODUCTICON" Value="Monitor.ico"/>
+  <StandardDirectory Id="ProgramMenuFolder"/>
+  <StandardDirectory Id="DesktopFolder"/>
+  <StandardDirectory Id="LocalAppDataFolder">
+   <Directory Id="LocalPrograms" Name="Programs">
+    <Directory Id="Publisher" Name="SaarOSS">
+     <Directory Id="INSTALLFOLDER" Name="System Monitor 1.6.0 RC1">
+      <Component Id="Monitor" Guid="3C5394DA-C309-4826-8FCD-C02A27563497" Bitness="always64">
+       <RegistryValue Root="HKCU" Key="Software\SaarOSS\Monitor\160RC1" Name="Programm" Type="integer" Value="1" KeyPath="yes"/>
+       <File Id="Exe" Source="..\SaarOSS-System-Monitor.exe"/>
+       <File Id="Hilfe" Source="..\Handbuch.html"/>
+       <File Id="Text" Source="..\BEDIENUNG-160-RC1.txt"/>
+       <File Id="GPL" Source="..\GPL-3.0.txt"/>
+       <Shortcut Id="Start" Directory="ProgramMenuFolder" Name="SaarOSS System Monitor 1.6.0 RC1" WorkingDirectory="INSTALLFOLDER" Target="[#Exe]" Icon="Monitor.ico"/>
+       <Shortcut Id="Desktop" Directory="DesktopFolder" Name="SaarOSS System Monitor 1.6.0 RC1" WorkingDirectory="INSTALLFOLDER" Target="[#Exe]" Icon="Monitor.ico"/>
+       <RemoveFolder Id="RemoveApp" Directory="INSTALLFOLDER" On="uninstall"/>
+       <RemoveFolder Id="RemovePublisher" Directory="Publisher" On="uninstall"/>
+      </Component>
+      <Directory Id="Sensors" Name="Sensoren">
+       <Component Id="Notes" Guid="7C8C0BE4-77C1-47C4-8E0C-512400325160">
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\Monitor\160RC1" Name="Hinweise" Type="integer" Value="1" KeyPath="yes"/>
+        <File Source="..\Sensoren\ANLEITUNG.txt"/>
+        <RemoveFolder Id="RemoveSensors" On="uninstall"/>
+       </Component>
+      </Directory>
+      <Directory Id="Licenses" Name="Lizenzen">
+       <Component Id="Lic" Guid="67B437DB-E143-47D9-9917-EC3D9D22CFDC">
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\Monitor\160RC1" Name="Lizenzen" Type="integer" Value="1" KeyPath="yes"/>
+        <File Source="..\Lizenzen\COPYING.RUNTIME"/>
+        <File Source="..\Lizenzen\COPYRIGHT"/>
+        <File Source="..\Lizenzen\COPYRIGHT-library.html"/>
+        <File Source="..\Lizenzen\LICENSE-APACHE"/>
+        <File Source="..\Lizenzen\LICENSE-MIT"/>
+        <RemoveFolder Id="RemoveLicenses" On="uninstall"/>
+       </Component>
+      </Directory>
+     </Directory>
+    </Directory>
+   </Directory>
+  </StandardDirectory>
+  <Feature Id="App" Title="SaarOSS System Monitor" Level="1"><ComponentRef Id="Monitor"/><ComponentRef Id="Notes"/><ComponentRef Id="Lic"/></Feature>
+ </Package>
+</Wix>

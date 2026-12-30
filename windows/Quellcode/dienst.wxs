@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="SaarOSS Sensordienst" Manufacturer="SaarOSS.de - Michael Nicola" Version="1.5.5" Language="1031"
+           ProductCode="28D4DC01-A4B2-4A87-92B5-4708E9E3D155" UpgradeCode="F993CAC6-07D0-4524-88B5-294CDA21C20D"
+           Scope="perMachine" InstallerVersion="500" Compressed="yes">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version des Sensordienstes ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes"/>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SensorDirectory" Name="SaarOSS Sensordienst">
+        <Component Id="SensorService" Guid="2427C291-861F-4BC5-91EB-DC03141C1C1D" Bitness="always64">
+          <File Id="SensorExe" Source="$(var.SensorExe)" KeyPath="yes"/>
+          <ServiceInstall Id="SensorInstall" Name="SaarOSSRyzenSensor" DisplayName="SaarOSS Ryzen-Sensordienst"
+             Description="Liest bei lokaler Anfrage ausschließlich Ryzen-Temperatur und Paketleistung über PawnIO."
+             Type="ownProcess" Start="auto" ErrorControl="normal" Vital="yes">
+          </ServiceInstall>
+          <ServiceControl Id="SensorControl" Name="SaarOSSRyzenSensor" Start="install" Stop="both" Remove="uninstall" Wait="yes"/>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="SensorFeature" Title="SaarOSS Sensordienst" Level="1"><ComponentRef Id="SensorService"/></Feature>
+  </Package>
+</Wix>
