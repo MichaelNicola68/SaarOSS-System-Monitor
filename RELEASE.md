@@ -5,13 +5,13 @@ Die erste Vorabversion der Reihe 1.6 bündelt die deutsche Rust-Oberfläche, Har
 ## Pakete
 
 - **Windows x64** enthält die portable EXE, das optionale Benutzer-MSI, das Handbuch und den Rust-Quellcode. Das MSI legt ein Desktop-Symbol und einen Startmenüeintrag an. EXE und MSI sind unsigniert.
-- **Linux Mint 22 x86_64** enthält Quellen und einen Starter für den lokalen Build. Der native Linux-Test steht aus.
+- **Linux Mint 22 x86_64** – Quellpaket mit Starter für den lokalen Build. Die RC1 lief am 30. Dezember 2026 bei einem ersten Praxistest unter Linux Mint.
 
 ## Prüfstand
 
 70 Monitortests und 3 Diensttests unter Windows bestanden. Der fünfminütige Dauerlauf und der Selbsttest der vorherigen Version waren erfolgreich. Im Zeitraffer wurden 48 Stunden Messdaten verarbeitet. Für die Mint-Quellen liefen 36 Tests und ein GTK-Fenstertest unter Windows.
 
-Noch offen sind der längere Speichertest, eine vollständige MSI-Installation mit anschließender Deinstallation sowie der Test auf einem Mint-Rechner. Für die Corsair H100i Platinum wurde der USB-Leser mit 1.5.6 live überprüft. Die RC1 wurde mit simulierten Kühlwerten geprüft.
+Noch offen sind der längere Speichertest und eine vollständige MSI-Installation mit anschließender Deinstallation. Für die Corsair H100i Platinum wurde der USB-Leser mit 1.5.6 live überprüft. Die RC1 wurde mit simulierten Kühlwerten geprüft.
 
 [Windows-Prüfbericht](windows/PRUEFBERICHT.txt) · [Mint-Prüfbericht](linux-mint/PRUEFBERICHT.txt)
 
