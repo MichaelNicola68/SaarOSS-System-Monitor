@@ -1,0 +1,192 @@
+﻿SaarOSS System Monitor 1.6.0-RC1  |  Ryzen-Sensoren unter Windows x64
+SaarOSS.de - Michael Nicola  |  30.12.2026
+
+Diese Option ist für Ryzen 5000 Desktop (Vermeer, Familie 19h, Modell 21h)
+vorbereitet, einschließlich Ryzen 9 5900X. Sie benötigt kein zusätzlich
+geöffnetes Messprogramm. Der Monitor selbst läuft weiterhin ohne Treiber.
+Der mitgelieferte Sensordienst bleibt auf Version 1.5.5. Einen bereits
+laufenden Dienst für das Update nicht erneut installieren.
+
+CPU-KÜHLUNG UNTER STRG+2
+Wenn die Corsair Hydro H100i Platinum über USB verbunden ist, erkennt der
+Monitor ihr Gerät mit der Kennung 1B1C:0C18. Er sendet ausschließlich eine
+Statusabfrage. Er verändert weder Drehzahlen noch Lüfterkurven, Beleuchtung
+oder Firmware. Die Abfrage läuft im Hintergrund ohne zusätzlichen Treiber
+und unabhängig vom optionalen Ryzen-Dienst.
+
+Die Karte zeigt verfügbare Werte mit Minimum und Maximum seit Programmstart
+oder dem letzten Zurücksetzen. Die Temperaturdifferenz in Kelvin ergibt sich
+aus CPU-Temperatur minus Kühlmitteltemperatur im selben Messzyklus. Fehlt
+eine Temperatur, entfällt die Differenz. Ein gemeldeter Lüfterstillstand
+erscheint mit 0 U/min. Fehlende Messwerte werden ausgeblendet.
+
+Bei „USB-Zugriff verweigert oder Gerät belegt“ konnte der Monitor die
+Statusabfrage nicht starten. Ein anderes Programm kann den Zugriff belegen.
+Der Monitor versucht die Abfrage erneut. Keine Schutzfunktionen abschalten.
+Für USB ist keine Installation oder Neuinstallation von PawnIO nötig.
+Einzelne eindeutig benannte Sensoren können auch über bestehende WMI-Quellen
+erscheinen. Der CPU-Anschluss des Mainboards kann verschiedene Geräte melden
+und wird daher separat ausgewiesen. Bei mehreren baugleichen USB-Geräten
+erfolgt keine automatische Auswahl.
+
+EINRICHTUNG IM MONITOR
+Den entpackten Monitor als normaler Benutzer starten. Strg+9 öffnet den
+Assistenten. Unter Strg+2 führt der CPU-Status zum selben Bereich. „Diagnose“
+zeigt Details. Die Prüfung beim Öffnen arbeitet lokal, ohne Installation.
+Der optionale Kernel-Treiber wirkt systemweit. Er kann auch von anderer
+Software verwendet werden. Im SaarOSS-Paket ist keine Fremdkomponente für
+den Sensorzugriff enthalten. Ohne Einrichtung kann der Monitor weiterlaufen.
+
+1. Sensormodul
+   Bei einem Wechsel von 1.5.6 den neuen Hauptordner neben den Ordner
+   SaarOSS-System-Monitor-1.5.6-Windows-x64 legen. Bei einer passenden
+   Dateigröße wird „Vorhandenes Modul prüfen“ angeboten. Nach dem Klick wird
+   der Inhalt geprüft. „Übernehmen“ legt nach Bestätigung eine eigene Kopie
+   im neuen Ordner an. Die alte Datei bleibt unverändert. Liegt der frühere
+   Ordner an anderer Stelle, „Lokale Datei“ wählen und die bisherige Datei
+   Sensoren\AMDFamily17.bin öffnen. Kein erneuter Download erforderlich.
+   „Von GitHub laden“ wählt das Archiv der Freigabe 0.2.11. „Lokale Datei“
+   akzeptiert alternativ das Freigabe-ZIP oder AMDFamily17.bin.
+   Ein passendes Modul wird zunächst nur geprüft. „Übernehmen“ und die
+   Bestätigung speichern es in Sensoren neben der Anleitung. Die Datei wird
+   nochmals eingelesen. Bestehende Dateien werden nicht überschrieben.
+   Bei Konflikten eine unveränderte Kopie des Monitors in einem neuen,
+   beschreibbaren Ordner verwenden. Bei einer abgelehnten Datei keinesfalls
+   die Prüfungen umgehen. Der Treiberschritt setzt ein gültiges Modul voraus.
+
+2. Treiber
+   Ein vorhandenes PawnIO nicht neu installieren. Bei der Meldung über
+   eine frühere Installation das externe Setup schließen und im Monitor
+   „Erneut prüfen“ wählen. Die 1.6.0-RC1 erkennt auch den Windows-Treiberspeicher.
+   Ist die Installation registriert oder die Bibliothek vorhanden, bleiben
+   Download und Start des Installers gesperrt. Bei fehlender Bestätigung
+   der Signaturen „Diagnose“ öffnen. Eine Verweigerung des Gerätezugriffs
+   ist kein Hinweis auf eine fehlende Installation. Der Monitor fordert für
+   die Messung keine zusätzlichen Rechte an.
+   Nur bei Bedarf PawnIO Setup 2.2.0 über GitHub laden oder als lokale EXE
+   wählen. SHA-256 und Windows-Authenticode müssen erfolgreich geprüft sein.
+   Der Assistent hält eine Arbeitskopie in einem neuen, zufällig benannten
+   Ordner unter %LOCALAPPDATA%\SaarOSS-PawnIO-… mit Internetmarkierung.
+   Die Originaldatei bleibt unverändert. „Verwerfen“ gibt die Kopie frei.
+   „Installer öffnen“ erfordert eine Bestätigung mit der Voreinstellung Nein.
+   Vor dem Start werden Prüfsumme und Signatur erneut kontrolliert.
+   Der externe Installer läuft sichtbar. Eine vorhandene Installation kann
+   verändert werden. Nur die offizielle signierte Ausgabe wählen und
+   „Unrestricted“ ausgeschaltet lassen. Herausgeber prüfen. Bei Warnungen
+   abbrechen und Windows-Schutzfunktionen unverändert lassen. Windows kann
+   Administratorrechte anfordern. Die Entscheidung bleibt bei Ihnen.
+   Nach dem Ende des Installers prüft der Monitor die lokalen Dateien erneut.
+   Bei einem verlangten Neustart selbst neu starten und „Erneut prüfen“
+   wählen. Der Monitor startet Windows nicht neu. Den Monitor nach Möglichkeit
+   bis zum Ende geöffnet lassen. Bei einer Dateisperre oder einem Absturz
+   kann die temporäre Kopie im genannten Ordner zurückbleiben.
+
+3. Optionaler Sensordienst bei verweigertem Gerätezugriff
+   Bei gültigem Modul und bestätigtem Treiber erscheint unter Strg+9 der
+   Button „Dienst installieren …“. Die Installation ist freiwillig. Sie
+   betrifft den gesamten PC. Bei Ablehnung bleiben die bisherigen Quellen
+   und Berechtigungen erhalten. Den Monitor selbst normal starten.
+
+   Das mitgelieferte MSI ist in der Monitor-EXE eingebettet. Nach Zustimmung
+   wird es für Windows Installer ausgelesen und bytegenau verglichen. Das
+   temporäre Verzeichnis unter %LOCALAPPDATA%\SaarOSS-Dienst-… wird nach
+   Abschluss zur Entfernung freigegeben. Den Monitor bis zum Ende geöffnet
+   lassen. Windows kann eine Administratorbestätigung verlangen.
+   Die SaarOSS-Programme und das MSI sind nicht digital signiert. Vor dem
+   Start die SHA-256-Prüfsumme des ZIP vergleichen. Bei unerwarteten
+   Warnungen abbrechen und die Windows-Schutzfunktionen unverändert lassen.
+
+   Windows installiert „SaarOSS Sensordienst“ im 64-Bit-Programmordner.
+   Der Dienst „SaarOSS Ryzen-Sensordienst“ (SaarOSSRyzenSensor) startet mit
+   Windows als Lokales System. Er legt entbehrliche Tokenprivilegien vor
+   der ersten Anfrage ab. Sein Systemkonto behält weitreichende Zugriffsrechte.
+   Die Freigabe am PawnIO-Treiber selbst bleibt unverändert.
+
+   Interaktiv angemeldete Benutzer dieses PCs können eine Messung anfragen.
+   Der Übertragungsweg ist eine lokale Named Pipe. Entfernte Pipe-Clients
+   werden abgelehnt. Der Monitor prüft die Prozess-ID über die Windows-
+   Dienstverwaltung. Die einzige Anfrage besteht aus dem geprüften Modul.
+   Der Dienst akzeptiert nur die festgelegten 10.652 Bytes mit passender
+   SHA-256-Prüfsumme. Er nimmt keine Dateinamen, Registeradressen oder
+   Befehle entgegen. Ausgegeben werden ausschließlich Temperatur und
+   Paketleistung oder ein Status. Der Dienst speichert keine Verlaufsdaten
+   und verwendet keine Internetverbindung. Ohne weitere Anfragen gibt er
+   den Gerätezugriff nach rund acht Sekunden frei.
+
+4. Messung
+   Unter Strg+9 „Messung einschalten“ wählen. „Messung ausschalten“ zeigt,
+   dass die Abfrage bereits aktiviert ist. Unter Strg+2 zum Bereich
+   „CPU-Messquellen“ wechseln. Für die Dienstmessung müssen dort jeweils
+   „Ryzen … über Sensordienst“ und echte Zahlen erscheinen. Die Leistung
+   benötigt zwei gültige Zählerstände. WMI kann einzelne Werte ergänzen.
+   Bei „Dienst angehalten“ zuerst „Erneut prüfen“ wählen. Falls der Dienst
+   nach einem Neustart weiter ausfällt, den Eintrag in der Windows-
+   Dienstverwaltung und die Windows-Ereignisanzeige prüfen. Der Hinweis
+   „Nur GPU“ unter Strg+8 bezeichnet eine Teilmessung.
+
+DATEN UND BEZUGSQUELLEN
+Nur „Von GitHub laden“ fordert die jeweilige Datei per HTTPS an. GitHub und
+seine Downloadserver sehen dabei u. a. IP-Adresse, angeforderte Datei und
+Programmkennung. Keine Messwerte, Prozessnamen oder Profildaten werden
+übermittelt. Es gibt keine automatische Nachinstallation. Die Dateigröße
+ist auf 8 MiB je Abruf begrenzt. Der Abbruch wirkt nach dem laufenden
+Arbeitsschritt. Windows-tar liest die temporäre ZIP-Kopie. Windows löscht
+diese beim Schließen des letzten Dateihandles. Nur das Modul wird in den
+Speicher entpackt und geprüft. Bei ZIP-Problemen die BIN direkt auswählen.
+
+https://github.com/namazso/PawnIO.Modules/releases/tag/0.2.11
+release_0_2_11.zip, enthaltenes AMDFamily17.bin mit 10.652 Bytes
+SHA-256 für die BIN, nicht das ZIP
+DAE74615761B78BDF064DFB3E136252DDCC6FC727D88F14738D0E5800D427A91
+
+https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0
+PawnIO_setup.exe, SHA-256
+1F519A22E47187F70A1379A48CA604981C4FCF694F4E65B734AAA74A9FBA3032
+
+Die Vergleichswerte stammen aus den unten genannten Veröffentlichungen
+von MH-Sidebar und AddRemovePrograms. In der Testumgebung war kein direkter
+Abgleich mit den offiziellen Binärdateien möglich. Eine andere Version oder
+ein anderer Dateiinhalt führt zur Ablehnung. Keine DLL neben die EXE kopieren.
+
+RÜCKKEHR
+   Unter Strg+9 die Messung ausschalten. „Dienst entfernen …“ wählen und
+   den Windows-Installer bestätigen. Alternativ in Windows unter Installierte
+   Apps nur „SaarOSS Sensordienst“ deinstallieren. Das beendet den Dienst
+   für alle Benutzer. Das Löschen des portablen Ordners allein entfernt ihn
+   nicht. PawnIO, Sensormodul und gespeicherte Einstellungen bleiben erhalten.
+   Der Schalter gilt zunächst nur für diese Sitzung. Für den nächsten Start
+   unter Einstellungen ausdrücklich speichern. Zum Abschalten erneut auf
+   den Schalter klicken und gegebenenfalls das Profil erneut speichern.
+   Um die Option vollständig zurückzunehmen, den Monitor schließen, das
+   separat ergänzte Modul aus dem Programmordner nehmen und PawnIO bei
+   Bedarf über Windows deinstallieren, sofern keine andere Anwendung den
+   Treiber benötigt. Die 1.5.6 kann parallel im bisherigen Ordner verbleiben.
+
+PRÜFUNGEN UND GRENZEN
+Der Monitor prüft den registrierten Pfad der PawnIO.sys im PawnIO-Ordner,
+unter System32\drivers oder im passenden Windows-Treiberpaket unter
+System32\DriverStore\FileRepository\pawnio.inf_amd64_<16 Hexzeichen>.
+Er prüft lokal mit Windows-Authenticode die Signaturen der Treiberdatei
+und der installierten PawnIOLib.dll. Eine reine Katalogsignatur, unbekannte
+Installationsorte oder fehlende lokale Zertifikate können zur Ablehnung führen.
+Eine Online-Sperrprüfung oder Identifikation des geladenen Kernelabbilds ist
+damit nicht verbunden. Nur die offizielle signierte Ausgabe verwenden.
+Das Modul wird auf Länge und SHA-256 geprüft und anschließend dem Treiber
+übergeben. Die Monitor-Anbindung stellt drei feste Leseanfragen zu Temperatur,
+Energieeinheit und Paketenergie. Es gibt keine Steuerung von Takten, Spannungen
+oder Lüftern. Bei fehlenden Werten bleiben die vorhandenen WMI-Quellen aktiv.
+Ein Quellenwechsel kann den Vergleich von Tageswerten beeinflussen.
+
+TECHNISCHE QUELLEN
+https://github.com/liquidctl/liquidctl/blob/main/liquidctl/driver/hydro_platinum.py
+https://github.com/liquidctl/liquidctl/issues/442
+https://learn.microsoft.com/windows/win32/ipc/named-pipe-security-and-access-rights
+https://learn.microsoft.com/windows/win32/services/service-security-and-access-rights
+https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-adjusttokenprivileges
+https://pawnio.eu/
+https://addremoveprograms.com/application/pawnio/
+https://github.com/namazso/PawnIO/tree/master/PawnIOLib
+https://github.com/namazso/PawnIO.Modules/blob/0.2.11/AMDFamily17.p
+https://github.com/midnightheartsgames/MH-Sidebar/blob/codex/mh-sidebar/assets/pawnio/NOTICE.md
+https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/blob/master/LibreHardwareMonitorLib/Hardware/Cpu/Amd17Cpu.cs
+https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_data
