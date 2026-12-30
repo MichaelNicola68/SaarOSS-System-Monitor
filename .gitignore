@@ -1,0 +1,16 @@
+**/target/
+**/Neubau-*/
+*.exe
+*.msi
+*.pdb
+*.wixpdb
+*.bmp
+*.bin
+*.tag
+*.zip
+*.log
+*.tmp
+.env
+*.pem
+*.key
+Einstellungen-*.txt

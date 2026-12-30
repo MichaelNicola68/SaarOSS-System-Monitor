@@ -1,0 +1,5 @@
+# Behalte die Bytes der ausgelieferten Dateien für SHA256SUMS.txt bei.
+* -text
+*.png binary
+*.ico binary
+*.md text eol=lf
