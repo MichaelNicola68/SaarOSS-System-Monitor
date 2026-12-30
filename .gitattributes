@@ -3,3 +3,8 @@
 *.png binary
 *.ico binary
 *.md text eol=lf
+
+# Handbücher und Lizenzhinweise aus der GitHub-Sprachstatistik ausnehmen.
+windows/Handbuch.html linguist-documentation
+linux-mint/Handbuch.html linguist-documentation
+windows/Lizenzen/COPYRIGHT-library.html linguist-documentation
